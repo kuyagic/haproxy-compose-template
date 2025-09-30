@@ -1,0 +1,27 @@
+[Unit]
+Description=TLS SNI proxy
+
+[Service]
+LimitNOFILE=491520
+WorkingDirectory=/tmp
+#核心就是下面，用 -f 指定配置文件所在的文件夹。
+ExecStart=/usr/local/bin/haproxy -f /usr/local/etc/haproxy/conf.d
+Restart=always
+#如果报错，检查用户和组名称，系统里是否存在
+User=nobody
+Group=nogroup
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+NoNewPrivileges=true
+SystemCallFilter=~@clock @cpu-emulation @debug @keyring @module @mount @obsolete @privileged @raw-io
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
