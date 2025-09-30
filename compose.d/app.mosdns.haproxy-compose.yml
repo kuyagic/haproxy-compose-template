@@ -1,0 +1,7 @@
+services:
+  mosdns:
+    domain:
+      - dns.example.com
+    type: http
+    backend-host: 127.0.0.1
+    backend-port: 5333

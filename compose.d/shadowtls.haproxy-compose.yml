@@ -1,0 +1,21 @@
+services:
+  shadowtls-a:
+    domain:
+      - sni1.example.com
+    type: tcp
+    backend-host: 127.0.0.2
+    backend-port: 9050
+
+  shadowtls-b:
+    domain:
+      - sni2.example.com
+    type: tcp
+    backend-host: 127.0.0.2
+    backend-port: 3013
+
+  shadowtls-c:
+    domain:
+      - sni3.example.com
+    type: tcp
+    backend-host: 127.0.0.2
+    backend-port: 65535

@@ -1,0 +1,14 @@
+#!/bin/bash
+HAPROXY_CONF_DIR=/usr/local/etc/haproxy
+DOCKER_APP_DIR=/opt/docker/app
+COMPOSE_DIR=/usr/local/etc/haproxy/compose.d
+
+
+$HAPROXY_CONF_DIR/haproxy-compose.py $COMPOSE_DIR backend 2> $HAPROXY_CONF_DIR/conf.d/051.backend.docker.cfg
+$HAPROXY_CONF_DIR/haproxy-compose.py $COMPOSE_DIR tcp 2> $HAPROXY_CONF_DIR/data/tcp.map
+$HAPROXY_CONF_DIR/haproxy-compose.py $COMPOSE_DIR http 2> $HAPROXY_CONF_DIR/data/http.map
+$HAPROXY_CONF_DIR/haproxy-compose.py $COMPOSE_DIR domain 2> $HAPROXY_CONF_DIR/data/domain.list
+cat $HAPROXY_CONF_DIR/data/domain.init >> $HAPROXY_CONF_DIR/data/domain.list
+systemctl restart haproxy
+
+

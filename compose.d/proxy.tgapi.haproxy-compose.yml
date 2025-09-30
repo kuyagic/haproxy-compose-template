@@ -1,0 +1,7 @@
+services:
+  telegram-api:
+    domain:
+      - tg-api.example.com
+    type: proxy
+    backend-host: api.telegram.org
+    backend-port: 443
